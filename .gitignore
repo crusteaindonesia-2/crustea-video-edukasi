@@ -1,0 +1,11 @@
+# Rahasia — dibuat sendiri oleh pemilik proyek
+.env
+
+# Bahan dari video pihak lain: simpan lokal saja, jangan masuk repo publik
+referensi/video-model-2/
+.claude/skills/video-model-2/referensi/
+
+# File sementara
+__pycache__/
+*.pyc
+.tmp/
