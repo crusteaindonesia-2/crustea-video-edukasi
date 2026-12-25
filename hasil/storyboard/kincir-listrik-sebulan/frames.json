@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "w": "0–4",
+  "b": "Hook",
+  "cam": "utuh"
+ },
+ {
+  "n": 2,
+  "w": "4–7",
+  "b": "Bingung",
+  "cam": "utuh"
+ },
+ {
+  "n": 3,
+  "w": "7–9",
+  "b": "Janji",
+  "cam": "utuh"
+ },
+ {
+  "n": 4,
+  "w": "9–17",
+  "b": "Luruskan",
+  "cam": "meteran"
+ },
+ {
+  "n": 5,
+  "w": "17–27",
+  "b": "Langkah 1 · daya",
+  "cam": "kincir1"
+ },
+ {
+  "n": 6,
+  "w": "27–40",
+  "b": "Langkah 2 · jam nyala",
+  "cam": "jam"
+ },
+ {
+  "n": 7,
+  "w": "40–50",
+  "b": "Langkah 3 · sebulan",
+  "cam": "kalender"
+ },
+ {
+  "n": 8,
+  "w": "50–62",
+  "b": "Langkah 4 · rupiah",
+  "cam": "meteran"
+ },
+ {
+  "n": 9,
+  "w": "62–70",
+  "b": "Langkah 5 · 4 kincir",
+  "cam": "kolam"
+ },
+ {
+  "n": 10,
+  "w": "70–78",
+  "b": "Rekap",
+  "cam": "utuh"
+ },
+ {
+  "n": 11,
+  "w": "78–86",
+  "b": "Smart Energy",
+  "cam": "tiang"
+ },
+ {
+  "n": 12,
+  "w": "86–93",
+  "b": "Umpan komentar",
+  "cam": "komentar"
+ },
+ {
+  "n": 13,
+  "w": "93–97",
+  "b": "CTA",
+  "cam": "komentar"
+ },
+ {
+  "n": 14,
+  "w": "97–100",
+  "b": "Loop",
+  "cam": "utuh"
+ }
+]
