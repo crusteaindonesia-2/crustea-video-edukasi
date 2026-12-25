@@ -6,6 +6,18 @@ const fs = require('fs');
 const path = require('path');
 
 const OUT = process.argv[2] || path.join(__dirname, '..');
+// Karakter resmi proyek (lihat karakter.md / gaya.md)
+const ROOT = path.join(__dirname, '..', '..', '..', '..');
+const BA = require(path.join(ROOT, 'karakter', 'brush-aerator.js'));
+const SE = require(path.join(ROOT, 'karakter', 'smart-energy.js'));
+const PS = require(path.join(ROOT, 'karakter', 'panel-surya.js'));
+const EB = require(path.join(ROOT, 'karakter', 'ebii-system.js'));
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'crustea-logo.png')).toString('base64');
+const AER_IMG = BA.brushAeratorKolam({ lebar: 140 });          // gambar model kolam milik pengguna
+const SE_IMG = SE.smartEnergy({ nyala: true, nilai: { v: 230, a: 2.6, kwh: 7.2 } });
+const PS_IMG = PS.panelSurya({ pose: 'tiga_perempat', monitor: true });   // panel surya + monitor EBII
+const PROBE_IMG = EB.probe({ pose: 'depan' });
+const SE_S = 0.19, PS_S = 0.2, PR_S = 0.12;
 const W = 1080, H = 1920;
 const LIME = '#ACCA37', TEAL = '#05546A', SAGE = '#658D64';
 const C = Math.cos(Math.PI / 6);
@@ -39,32 +51,39 @@ function tree(x, y, s = 1) {
     `<circle cx="${c[0] - 14 * s}" cy="${c[1] - 12 * s}" r="${8 * s}" fill="#b4dd8f" opacity=".8"/>`;
 }
 
-// Brush Aerator SEMENTARA (placeholder) — akan diganti gambar asli milik pengguna
+// Brush Aerator = gambar model kolam milik pengguna (karakter/brush-aerator.js -> brushAeratorKolam), tidak diubah.
+// Ditaruh tegak menghadap kamera (billboard) di permukaan air; hanya ditambah riak dan percikan di sekitarnya.
+const AER_TINGGI_MOTOR = 66;   // jarak motor di atas titik pijak gambar (px dunia), untuk cincin/panah
 function aerator(x, y, glow = false) {
   let s = '';
-  // percikan di air
+  const r = P(x, y, WATER_Z);
+  s += `<ellipse cx="${r[0]}" cy="${r[1] - 6}" rx="84" ry="32" fill="#e9fbfb" opacity=".55"/>`;
+  if (glow) s += `<ellipse cx="${r[0]}" cy="${r[1] - 6}" rx="92" ry="36" fill="none" stroke="${LIME}" stroke-width="6"/>`;
   for (let i = 0; i < 6; i++) {
-    const p = P(x - 50 + i * 17, y + (i % 2 ? 22 : -22), WATER_Z);
-    s += `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${16}" ry="${7}" fill="#fff" opacity=".55"/>`;
+    const p = P(x - 40 + i * 16, y + (i % 2 ? 19 : -19), WATER_Z);
+    s += `<ellipse cx="${p[0]}" cy="${p[1]}" rx="13" ry="5" fill="#fff" opacity=".6"/>`;
   }
-  const r = P(x - 5, y, WATER_Z);
-  s += `<ellipse cx="${r[0]}" cy="${r[1]}" rx="70" ry="30" fill="#e9fbfb" opacity=".5"/>`;
-  // pelampung
-  s += box(x - 62, y - 36, x + 72, y - 26, WATER_Z - 4, WATER_Z + 8, '#f4f7f8', '#cfd8dc', '#b8c4c9');
-  s += box(x - 62, y + 26, x + 72, y + 36, WATER_Z - 4, WATER_Z + 8, '#f4f7f8', '#cfd8dc', '#b8c4c9');
-  // rotor sikat
-  s += line([x - 56, y, -12], [x + 42, y, -12], '#5d6b70', 4);
-  for (let i = 0; i < 8; i++) {
-    const p = P(x - 52 + i * 12.5, y, -12);
-    s += `<ellipse cx="${p[0]}" cy="${p[1]}" rx="7" ry="13" fill="#2f3d42"/>`;
-    s += `<ellipse cx="${p[0] - 2}" cy="${p[1] - 3}" rx="2.5" ry="6" fill="#5f7177"/>`;
+  s += `<g transform="translate(${r[0].toFixed(1)} ${(r[1] + 10).toFixed(1)})">${AER_IMG.svg}</g>`;
+  for (let i = 0; i < 6; i++) {
+    const px = r[0] - 56 + Math.random() * 112, py = r[1] - 28 - Math.random() * 42;
+    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(2 + Math.random() * 2.5).toFixed(1)}" fill="#fff" stroke="#5cbcb8" stroke-width="1" opacity=".9"/>`;
   }
-  // motor
-  s += box(x + 42, y - 16, x + 72, y + 16, -14, 14, glow ? LIME : '#2f8aa0', TEAL, '#043f50');
-  for (let i = 0; i < 5; i++) {
-    const p = P(x - 60 + Math.random() * 110, y + (Math.random() - 0.5) * 60, 4 + Math.random() * 14);
-    s += `<circle cx="${p[0]}" cy="${p[1]}" r="${2 + Math.random() * 2}" fill="#fff" opacity=".8"/>`;
-  }
+  return s;
+}
+
+// Panel surya (karakter/panel-surya.js) dengan monitor EBII di tiangnya, berdiri di pematang,
+// dan probe EBII (karakter/ebii-system.js) tercelup di kolam.
+function ebiiPanel() {
+  const base = P(70, 520, 0), pr = P(185, 430, WATER_Z + 30), muka = P(185, 430, WATER_Z);
+  let s = `<ellipse cx="${base[0]}" cy="${base[1]}" rx="30" ry="10" fill="#000" opacity=".12"/>`;
+  s += `<g transform="translate(${base[0].toFixed(1)} ${base[1].toFixed(1)}) scale(${PS_S})">${PS_IMG.svg}</g>`;
+  // kabel monitor -> probe
+  const m = [base[0] + 6, base[1] - 470 * PS_S];
+  s += `<path d="M${m[0].toFixed(1)} ${m[1].toFixed(1)} C${(m[0] + 30).toFixed(1)} ${(m[1] + 60).toFixed(1)} ${(pr[0] - 30).toFixed(1)} ${(pr[1] - 60).toFixed(1)} ${pr[0].toFixed(1)} ${(pr[1] - 4).toFixed(1)}" fill="none" stroke="#101719" stroke-width="3" stroke-linecap="round"/>`;
+  s += `<g transform="translate(${pr[0].toFixed(1)} ${pr[1].toFixed(1)}) scale(${PR_S})">${PROBE_IMG.svg}</g>`;
+  // bagian probe di bawah air tertutup air
+  s += `<rect x="${(muka[0] - 18).toFixed(1)}" y="${(muka[1] - 2).toFixed(1)}" width="36" height="40" fill="#5cbcb8" opacity=".85"/>`;
+  s += `<ellipse cx="${muka[0].toFixed(1)}" cy="${(muka[1] - 2).toFixed(1)}" rx="20" ry="6" fill="none" stroke="#e8fffd" stroke-width="2"/>`;
   return s;
 }
 
@@ -95,20 +114,17 @@ function pole(opt) {
   s += line([740, 430, 268], [740, 430, 278], '#5d6b70', 3) + line([780, 430, 268], [780, 430, 278], '#5d6b70', 3);
   // kabel ke gubuk
   s += line([760, 430, 270], [860, 200, 110], '#33414a', 1.6, 'opacity=".7"');
-  // kotak Smart Energy
-  s += box(765, 416, 787, 450, 112, 168, '#ffffff', '#e6ecee', opt.se ? '#f3ffd6' : '#f1f4f5');
-  s += onX(787,
-    `<rect x="-447" y="-160" width="28" height="14" fill="#1d2b30"/>` +
-    `<text x="-433" y="-150" font-family="IBM Plex Mono" font-size="8" text-anchor="middle" fill="${LIME}">7,2</text>` +
-    `<rect x="-447" y="-140" width="28" height="5" fill="${TEAL}"/>` +
-    (opt.se ? `<rect x="-452" y="-170" width="38" height="60" fill="none" stroke="${LIME}" stroke-width="3"/>` : ''));
+  // kotak Smart Energy (karakter/smart-energy.js), terpasang di tiang
+  const b = P(770, 440, 100);
+  if (opt.se) s += `<rect x="${(b[0] - SE_IMG.w * SE_S / 2 - 10).toFixed(1)}" y="${(b[1] - SE_IMG.h * SE_S - 10).toFixed(1)}" width="${(SE_IMG.w * SE_S + 20).toFixed(1)}" height="${(SE_IMG.h * SE_S + 20).toFixed(1)}" rx="10" fill="none" stroke="${LIME}" stroke-width="4"/>`;
+  s += `<g transform="translate(${b[0].toFixed(1)} ${b[1].toFixed(1)}) scale(${SE_S})">${SE_IMG.svg}</g>`;
   return s;
 }
 
 function cables(glow) {
   const col = glow ? LIME : '#33414a', w = glow ? 3.2 : 2, ex = glow ? 'opacity=".95"' : 'opacity=".75"';
-  let s = line([765, 440, 112], [765, 440, 2], col, w, ex) + line([765, 440, 2], [648, 440, 2], col, w, ex);
-  for (const [x, y] of AER) s += line([648, 440, 2], [x + 72, y, 0], col, w, ex);
+  let s = line([765, 440, 100], [765, 440, 2], col, w, ex) + line([765, 440, 2], [648, 440, 2], col, w, ex);
+  for (const [x, y] of AER) s += line([648, 440, 2], [x + 30, y, WATER_Z + 20], col, w, ex);
   return s;
 }
 
@@ -134,6 +150,7 @@ function world(opt = {}) {
   // objek, urut dari belakang ke depan
   s += tree(70, 90, 1.1) + tree(260, 70, 0.9);
   s += cables(opt.cable);
+  s += ebiiPanel();
   AER.forEach(([x, y], i) => { s += aerator(x, y, opt.aerGlow === i || opt.aerGlow === 'all'); });
   s += hut(opt);
   s += pole(opt);
@@ -236,7 +253,7 @@ const FR = [
       keys.forEach((k, i) => { const x = 380 + (i % 4) * 82, y = 560 + Math.floor(i / 4) * 80; const op = i % 4 === 3 || k === '='; s += `<rect x="${x}" y="${y}" width="72" height="68" rx="10" fill="${op ? LIME : '#3a484d'}"/><text x="${x + 36}" y="${y + 46}" font-family="Poppins" font-weight="600" font-size="30" text-anchor="middle" fill="${op ? '#1F2A2E' : '#fff'}">${k}</text>`; });
       return s + shadowText(540, 990, 64, 'Kita hitung *bareng*'); } },
   { n: 4, w: '9–17', b: 'Luruskan', cam: 'meteran', o: { meter: true }, f: (c) => card([{ t: 'judul', s: 'Yang dibayar ke PLN bukan watt' }, { t: 'besar', s: 'kWh = W × jam', size: 76 }, { t: 'mono', s: 'watt = daya · jam = lama nyala' }]) + ring(S(c, 860, 180, 75), 60) },
-  { n: 5, w: '17–27', b: 'Langkah 1 · daya', cam: 'kincir1', o: { aerGlow: 0 }, f: (c) => { const m = S(c, 317, 320, 0); return card([{ t: 'judul', s: 'Daya 1 Brush Aerator' }, { t: 'baris', l: 'Di SOP', v: '550–610 W' }, { t: 'garis' }, { t: 'besar', s: '≈ 0,6', u: ' kW' }, { t: 'mono', s: 'dibulatkan 600 W, biar gampang' }]) + `<line x1="540" y1="682" x2="${m[0]}" y2="${m[1] - 40}" stroke="${LIME}" stroke-width="3" stroke-dasharray="8 8"/>` + ring(m, 58); } },
+  { n: 5, w: '17–27', b: 'Langkah 1 · daya', cam: 'kincir1', o: { aerGlow: 0 }, f: (c) => { const m = S(c, 260, 320, WATER_Z); m[1] += (10 - AER_TINGGI_MOTOR) * c.z; return card([{ t: 'judul', s: 'Daya 1 Brush Aerator' }, { t: 'baris', l: 'Di SOP', v: '550–610 W' }, { t: 'garis' }, { t: 'besar', s: '≈ 0,6', u: ' kW' }, { t: 'mono', s: 'dibulatkan 600 W, biar gampang' }]) + `<line x1="540" y1="682" x2="${m[0]}" y2="${m[1] - 40}" stroke="${LIME}" stroke-width="3" stroke-dasharray="8 8"/>` + ring(m, 58); } },
   { n: 6, w: '27–40', b: 'Langkah 2 · jam nyala', cam: 'jam', o: { clock: true }, f: (c) => `<circle cx="880" cy="840" r="70" fill="#ffe08a" opacity=".35"/><circle cx="880" cy="840" r="42" fill="#ffd24d"/>` + card([{ t: 'judul', s: 'Pemakaian sehari' }, { t: 'baris', l: 'Daya', v: '0,6 kW' }, { t: 'baris', l: 'Nyala', v: '12 jam' }, { t: 'bar', v: 0.5, l: '12 dari 24 jam · asumsi, cek di tambakmu' }, { t: 'garis' }, { t: 'besar', s: '= 7,2', u: ' kWh/hari' }]) + ring(S(c, 838, 250, 94), 46) },
   { n: 7, w: '40–50', b: 'Langkah 3 · sebulan', cam: 'kalender', o: { cal: true }, f: (c) => card([{ t: 'judul', s: 'Pemakaian sebulan · 1 kincir' }, { t: 'baris', l: 'Sehari', v: '7,2 kWh' }, { t: 'baris', l: 'Jumlah hari', v: '× 30' }, { t: 'garis' }, { t: 'besar', s: '= 216', u: ' kWh/bulan' }]) + ring(S(c, 790, 250, 64), 70) },
   { n: 8, w: '50–62', b: 'Langkah 4 · rupiah', cam: 'meteran', o: { meter: true }, f: (c) => card([{ t: 'judul', s: 'Biaya sebulan · 1 kincir' }, { t: 'baris', l: 'Energi', v: '216 kWh' }, { t: 'baris', l: 'Tarif', v: 'Rp1.445/kWh' }, { t: 'mono', s: 'tarif perkiraan – perlu dicek' }, { t: 'garis' }, { t: 'besar', s: '≈ Rp312', u: ' rb' }]) + ring(S(c, 860, 180, 75), 60) },
@@ -249,7 +266,7 @@ const FR = [
         `<text x="150" y="1236" font-family="Poppins" font-size="20" fill="#33414a">Kincir 2</text><rect x="276" y="1216" width="64" height="30" rx="15" fill="#c9d3d6"/><circle cx="292" cy="1231" r="12" fill="#fff"/><text x="246" y="1238" font-family="Poppins" font-weight="700" font-size="16" text-anchor="end" fill="#8a979b">OFF</text>` +
         `<rect x="150" y="1270" width="190" height="80" rx="12" fill="#e7f1ef"/><text x="164" y="1300" font-family="IBM Plex Mono" font-size="16" fill="#5d6b70">Jadwal</text><text x="164" y="1334" font-family="Poppins" font-weight="700" font-size="22" fill="${TEAL}">18.00–06.00</text>` +
         `<rect x="150" y="1366" width="190" height="80" rx="12" fill="#e7f1ef"/><text x="164" y="1396" font-family="IBM Plex Mono" font-size="16" fill="#5d6b70">Hari ini</text><text x="164" y="1430" font-family="Poppins" font-weight="700" font-size="22" fill="${TEAL}">7,2 kWh</text>`;
-      return card([{ t: 'judul', s: 'Smart Energy · contoh tampilan' }, { t: 'baris', l: 'Tegangan', v: '230 V' }, { t: 'baris', l: 'Arus', v: '2,6 A' }, { t: 'baris', l: 'Energi hari ini', v: '7,2 kWh' }, { t: 'mono', s: 'angka asli tiap kincir, langsung di aplikasi' }]) + ring(S(c, 776, 433, 140), 64) + ph; } },
+      return card([{ t: 'judul', s: 'Smart Energy · contoh tampilan' }, { t: 'baris', l: 'Tegangan', v: '230 V' }, { t: 'baris', l: 'Arus', v: '2,6 A' }, { t: 'baris', l: 'Energi hari ini', v: '7,2 kWh' }, { t: 'mono', s: 'angka asli tiap kincir, langsung di aplikasi' }]) + ph; } },
   { n: 12, w: '86–93', b: 'Umpan komentar', cam: 'komentar', o: {}, f: () => card([{ t: 'judul2', s: 'Mau tambakmu' }, { t: 'judul2', s: '*aku hitungkan* juga?' }, { t: 'mono', s: 'Tulis di komentar ↓' }, { t: 'komentar', s1: '6 kincir, nyala 16 jam.', s2: 'Sebulan berapa?' }]) },
   { n: 13, w: '93–97', b: 'CTA', cam: 'komentar', o: {}, f: () => card([{ t: 'judul2', s: 'Mau tambakmu' }, { t: 'judul2', s: '*aku hitungkan* juga?' }, { t: 'mono', s: 'Tulis di komentar ↓' }, { t: 'komentar', s1: '6 kincir, nyala 16 jam.', s2: 'Sebulan berapa?' }, { t: 'ikon' }]) },
   { n: 14, w: '97–100', b: 'Loop', cam: 'utuh', o: {}, f: () => judulHook() },
@@ -262,7 +279,7 @@ function frameSVG(fr) {
     `<rect width="${W}" height="${H}" fill="url(#sky)"/>` +
     `<g transform="${camT(cam)}">${world(fr.o)}</g>` +
     `<text x="60" y="256" font-family="IBM Plex Mono" font-weight="600" font-size="24" fill="#3d5058" letter-spacing="2">TAMBAK · 4 KINCIR</text>` +
-    `<text x="940" y="258" font-family="Poppins" font-weight="700" font-size="30" text-anchor="end" fill="${TEAL}">crustea</text>` +
+    `<image href="${LOGO}" x="750" y="224" width="190" height="${(190 * 329 / 1111).toFixed(1)}"/>` +
     fr.f(cam) + `</svg>`;
 }
 

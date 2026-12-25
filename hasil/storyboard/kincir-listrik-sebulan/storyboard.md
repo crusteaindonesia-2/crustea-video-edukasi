@@ -8,7 +8,8 @@ Status: **draf, menunggu persetujuan**. Belum dirender.
 
 ## Dunia dan aturan tetap
 
-- **Satu dunia isometrik:** balok tanah melayang dengan satu kolam, 4 Brush Aerator (2×2), jalan pematang, gubuk (meteran PLN, kalender, jam), tiang listrik dengan kotak Smart Energy, kabel ke tiap kincir, dan beberapa pohon.
+- **Satu dunia isometrik:** balok tanah melayang dengan satu kolam, 4 Brush Aerator (2×2), jalan pematang, gubuk (meteran PLN, kalender, jam), tiang listrik dengan kotak Smart Energy, kabel ke tiap kincir, panel surya dengan monitor EBII di pematang kiri, probe EBII di kolam, dan beberapa pohon.
+- **Karakter resmi proyek:** Brush Aerator = gambar model kolam milik pengguna (`assets/brush-aerator-kolam.png` lewat `karakter/brush-aerator.js`), Smart Energy (`karakter/smart-energy.js`), panel surya + monitor EBII (`karakter/panel-surya.js`), probe EBII (`karakter/ebii-system.js`), logo resmi (`assets/crustea-logo.png`). Semua dipakai apa adanya, berdiri tegak menghadap kamera di dalam dunia isometrik.
 - **Tanpa hard cut.** Kamera meluncur 0,6–1,2 dtk (easing in-out), mulai ±0,15 dtk sebelum kata pemicu. Di antara gerakan kamera diam, dan hanya kartu yang berubah.
 - **Label tetap** kiri atas: `TAMBAK · 4 KINCIR`. Logo Crustea di kanan atas.
 - **Kartu kaca gelap** di atas (y 300 ke bawah): baris muncul satu per satu (fade + geser 12 px), angka hasil dihitung naik 0,6 dtk, garis lime di atas hasil.
@@ -51,12 +52,11 @@ Waktu diperkirakan dari naskah (2,1 kata/dtk). Setelah rekaman datang, setiap ge
 | 13 | 93–97 | CTA | Kartu yang sama + ikon Simpan · Like · Kirim | Ikon pop berurutan | pop × 3 |
 | 14 | 97–100 | Loop | Kembali ke judul pembuka | Komposisi sama persis dengan frame 1 | — |
 
-## Yang masih sementara
+## Catatan
 
-- **Brush Aerator** masih gambar sementara (pelampung, sikat, motor). Nanti diganti gambar asli milik pengguna, dengan latar dihapus.
-- **Logo** masih tulisan "crustea". Nanti diganti logo resmi.
 - **Angka Smart Energy di frame 11** hanya contoh tampilan. 230 V mengikuti PLN 230 VAC di SOP, dan 2,6 A ada dalam rentang 2,4–2,8 A di SOP. Jam jadwal 18.00–06.00 hanya contoh.
 - **Jam nyala 12 jam dan tarif Rp1.445/kWh** masih asumsi (lihat naskah).
+- **Panel surya dan EBII** hanya tampil sebagai bagian dunia tambak. Naskah kincir tidak membahasnya.
 
 ## File
 
