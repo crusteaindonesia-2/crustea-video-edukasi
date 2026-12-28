@@ -8,6 +8,8 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..');
 // Karakter resmi proyek (lihat karakter.md / gaya.md)
 const ROOT = path.join(__dirname, '..', '..', '..', '..');
+const BA = require(path.join(ROOT, 'karakter', 'brush-aerator.js'));
+const AER_IMG = BA.brushAeratorKolam({ lebar: 140 });          // gambar model kolam milik pengguna
 const PS = require(path.join(ROOT, 'karakter', 'panel-surya.js'));
 const EB = require(path.join(ROOT, 'karakter', 'ebii-system.js'));
 const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'crustea-logo.png')).toString('base64');
@@ -39,7 +41,18 @@ function box(x0, y0, x1, y1, z0, z1, top, faceY, faceX) {
 const WATER_Z = -22;
 const PANEL = [760, 470];          // panel surya + monitor EBII di pematang kanan
 const PROBE = [585, 500];          // probe EBII di kolam
-const PLN = [-650, 150];           // tiang PLN di pulau kecil di kejauhan
+const PLN = [-650, 150];
+const AER = [[280, 300], [440, 580]];  // Brush Aerator di kolam (tidak disambung ke panel)
+
+function aerator(x, y) {
+  let s = '';
+  const r = P(x, y, WATER_Z);
+  s += `<ellipse cx="${r[0]}" cy="${r[1] - 6}" rx="84" ry="32" fill="#e9fbfb" opacity=".55"/>`;
+  for (let i = 0; i < 6; i++) { const p = P(x - 40 + i * 16, y + (i % 2 ? 19 : -19), WATER_Z); s += `<ellipse cx="${p[0]}" cy="${p[1]}" rx="13" ry="5" fill="#fff" opacity=".6"/>`; }
+  s += `<g transform="translate(${r[0].toFixed(1)} ${(r[1] + 10).toFixed(1)})">${AER_IMG.svg}</g>`;
+  for (let i = 0; i < 6; i++) { const px = r[0] - 56 + Math.random() * 112, py = r[1] - 28 - Math.random() * 42; s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(2 + Math.random() * 2.5).toFixed(1)}" fill="#fff" stroke="#5cbcb8" stroke-width="1" opacity=".9"/>`; }
+  return s;
+}           // tiang PLN di pulau kecil di kejauhan
 
 function tree(x, y, s = 1) {
   const c = P(x, y, 46 * s);
@@ -102,8 +115,9 @@ function world(opt = {}) {
   s += poly([[140, 200, 0], [140, 680, 0], [140, 680, WATER_Z], [140, 200, WATER_Z]], '#9c6b48');
   s += poly([[140, 200, 0], [620, 200, 0], [620, 200, WATER_Z], [140, 200, WATER_Z]], '#b5825c');
   // udang di kolam (gambar model kolam milik pengguna)
-  [[300, 330], [420, 520], [250, 560]].forEach(([x, y], i) => { const p = P(x, y, WATER_Z); s += `<image href="${UDANG}" x="${(p[0] - 30).toFixed(1)}" y="${(p[1] - 14).toFixed(1)}" width="60" height="${(60 * 879 / 1345).toFixed(1)}" opacity=".85" transform="rotate(${i * 40 - 20} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"/>`; });
+  [[420, 380], [240, 520], [530, 290]].forEach(([x, y], i) => { const p = P(x, y, WATER_Z); s += `<image href="${UDANG}" x="${(p[0] - 30).toFixed(1)}" y="${(p[1] - 14).toFixed(1)}" width="60" height="${(60 * 879 / 1345).toFixed(1)}" opacity=".85" transform="rotate(${i * 40 - 20} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"/>`; });
   s += tree(70, 90, 1.1) + tree(260, 70, 0.9);
+  AER.forEach(([x, y]) => { s += aerator(x, y); });
   s += hut();
   s += panelEbii(opt);
   s += tree(60, 820, 1.2) + tree(860, 680, 1) + tree(820, 860, 1.25) + tree(330, 860, 0.85);
