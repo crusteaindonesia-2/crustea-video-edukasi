@@ -4,7 +4,7 @@
 
 ## Ringkasan
 
-Video ±100 detik (210 kata) untuk Reels/TikTok yang menjawab keberatan petambak tentang panel surya, lalu ditutup dengan hitungan penghematan. Status: draf untuk review tim, belum direkam dan belum ada storyboard.
+Video ±100 detik (210 kata) untuk Reels/TikTok yang menjawab keberatan petambak tentang panel surya, lalu ditutup dengan hitungan penghematan. Status: draf untuk review tim, storyboard sudah ada, belum direkam.
 
 - **Format:** Model 2 “Hitung Bareng”. Satu dunia tambak isometrik, kamera mengalir tanpa potongan, kartu kaca gelap berisi angka.
 - **Penonton:** petambak udang dan ikan umur 20–60.
@@ -19,7 +19,7 @@ Setiap baris adalah satu bagian. Kamera bergerak tepat pada kata yang ditebalkan
 
 | Waktu (dtk) | Bagian | Narasi | Kartu di layar | Kamera |
 | --- | --- | --- | --- | --- |
-| 0–4 | Hook | “Tambak jauh dari PLN, listrik sering padam. Perlu panel surya?” | **Panel Surya** untuk tambak? | Seluruh tambak dan pematang |
+| 0–4 | Hook | “Tambakmu belum ada akses listrik PLN? Perlu panel surya?” | Belum ada listrik PLN? Perlu **panel surya**? | Seluruh tambak dan pematang |
 | 4–7 | Keberatan | “Mahal? Ribet? Kalau mendung gimana?” | Tiga gelembung “?” | Diam |
 | 7–9 | Janji | “Kita bahas satu-satu, pakai hitungan.” | Kalkulator | Diam |
 | 9–16 | Luruskan | “**Pertama**, panel surya di tambak itu bukan cuma soal hemat. Yang paling penting: alatmu tetap nyala.” | Bukan cuma hemat → **alat tetap nyala** | Ke panel di pematang |

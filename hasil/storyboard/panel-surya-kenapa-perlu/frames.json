@@ -1,0 +1,80 @@
+[
+ {
+  "n": 1,
+  "w": "0–4",
+  "b": "Hook",
+  "cam": "utuh"
+ },
+ {
+  "n": 2,
+  "w": "4–7",
+  "b": "Keberatan",
+  "cam": "utuh"
+ },
+ {
+  "n": 3,
+  "w": "7–9",
+  "b": "Janji",
+  "cam": "utuh"
+ },
+ {
+  "n": 4,
+  "w": "9–16",
+  "b": "Luruskan",
+  "cam": "panel"
+ },
+ {
+  "n": 5,
+  "w": "16–26",
+  "b": "Alasan 1 · dekat alat",
+  "cam": "jauh"
+ },
+ {
+  "n": 6,
+  "w": "26–40",
+  "b": "Alasan 2 · EBII 24 jam",
+  "cam": "ebii"
+ },
+ {
+  "n": 7,
+  "w": "40–50",
+  "b": "Alasan 3 · malam hari",
+  "cam": "air"
+ },
+ {
+  "n": 8,
+  "w": "50–64",
+  "b": "Alasan 4 · hitung hemat",
+  "cam": "matahari"
+ },
+ {
+  "n": 9,
+  "w": "64–72",
+  "b": "Mendung",
+  "cam": "matahari"
+ },
+ {
+  "n": 10,
+  "w": "72–80",
+  "b": "Rekap",
+  "cam": "utuh"
+ },
+ {
+  "n": 11,
+  "w": "80–87",
+  "b": "Umpan komentar",
+  "cam": "komentar"
+ },
+ {
+  "n": 12,
+  "w": "87–92",
+  "b": "CTA",
+  "cam": "komentar"
+ },
+ {
+  "n": 13,
+  "w": "92–100",
+  "b": "Loop",
+  "cam": "utuh"
+ }
+]
