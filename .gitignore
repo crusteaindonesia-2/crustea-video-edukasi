@@ -9,3 +9,7 @@ referensi/video-model-2/
 __pycache__/
 *.pyc
 .tmp/
+
+# hasil antara render video
+hasil/video/*/video-tanpa-suara.mp4
+audio/*/mix.wav

@@ -143,6 +143,7 @@ const fmt = (t) => esc(t).split('*').map((p, i) => (i % 2 ? `<tspan fill="${LIME
 function card(rows, x = 100, y = 300, w = 840) {
   const pad = 30; let cy = y + pad, s = '';
   for (const r of rows) {
+    const s0 = s.length;
     if (r.t === 'judul') { s += `<text x="${x + pad}" y="${cy + 30}" font-family="Poppins" font-weight="600" font-size="32" fill="#fff">${fmt(r.s)}</text>`; cy += 50; }
     else if (r.t === 'judul2') { s += `<text x="${x + pad}" y="${cy + 42}" font-family="Poppins" font-weight="700" font-size="44" fill="#fff">${fmt(r.s)}</text>`; cy += 60; }
     else if (r.t === 'baris') {
@@ -164,11 +165,13 @@ function card(rows, x = 100, y = 300, w = 840) {
     else if (r.t === 'grid') {
       const gw = (w - 2 * pad - 20) / 2, gh = 132;
       r.items.forEach((it, i) => {
+        if (it[3] !== undefined) s += `<g opacity="${Math.max(0, it[3]).toFixed(3)}">`;
         const gx = x + pad + (i % 2) * (gw + 20), gy = cy + Math.floor(i / 2) * (gh + 18);
         s += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="12" fill="#151d20" stroke="${LIME}" stroke-width="1.5" opacity=".95"/>`;
         s += `<text x="${gx + 20}" y="${gy + 36}" font-family="IBM Plex Mono" font-size="21" fill="#9fb3b8">${esc(it[0])}</text>`;
         s += `<text x="${gx + 20}" y="${gy + 92}" font-family="Poppins" font-weight="700" font-size="50" fill="${LIME}">${esc(it[1])}</text>`;
         s += `<text x="${gx + 20}" y="${gy + 120}" font-family="IBM Plex Mono" font-size="19" fill="#9fb3b8">${esc(it[2] || '')}</text>`;
+        if (it[3] !== undefined) s += '</g>';
       });
       cy += 2 * gh + 18 + 14;
     }
@@ -190,6 +193,7 @@ function card(rows, x = 100, y = 300, w = 840) {
       });
       cy += 116;
     }
+    if (r.a !== undefined && r.a < 1) s = s.slice(0, s0) + `<g opacity="${Math.max(0, r.a).toFixed(3)}" transform="translate(0 ${((1 - r.a) * 12).toFixed(1)})">` + s.slice(s0) + '</g>';
   }
   const h = cy - y + pad - 8;
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#1F2A2E" opacity=".88"/>` + s;
@@ -274,7 +278,7 @@ function frameSVG(fr) {
   return s;
 }
 
-(async () => {
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -289,3 +293,5 @@ function frameSVG(fr) {
   await browser.close();
   console.log('ok', FR.length, 'frame');
 })();
+
+module.exports = { world, CAM, S, SP, camT, card, judulHook, sun, awan, tag, alur, hp, ring, shadowText, fmt, esc, LOGO, PANEL, PROBE, PLN, WATER_Z, W, H, LIME, TEAL, SAGE, FR };
