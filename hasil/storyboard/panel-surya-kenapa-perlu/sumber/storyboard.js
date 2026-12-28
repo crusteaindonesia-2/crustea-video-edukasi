@@ -13,7 +13,6 @@ const AER_IMG = BA.brushAeratorKolam({ lebar: 140 });          // gambar model k
 const PS = require(path.join(ROOT, 'karakter', 'panel-surya.js'));
 const EB = require(path.join(ROOT, 'karakter', 'ebii-system.js'));
 const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'crustea-logo.png')).toString('base64');
-const UDANG = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'udang-kolam.png')).toString('base64');
 const PS_IMG = PS.panelSurya({ pose: 'tiga_perempat', monitor: true });   // panel surya + monitor EBII
 const PROBE_IMG = EB.probe({ pose: 'depan' });
 const PS_S = 0.24, PR_S = 0.13;
@@ -114,8 +113,6 @@ function world(opt = {}) {
   for (let i = 0; i < 9; i++) { const a = 180 + i * 48; s += line([170, a, WATER_Z], [230 + (i % 3) * 30, a, WATER_Z], '#e8fffd', 2, 'opacity=".55"'); }
   s += poly([[140, 200, 0], [140, 680, 0], [140, 680, WATER_Z], [140, 200, WATER_Z]], '#9c6b48');
   s += poly([[140, 200, 0], [620, 200, 0], [620, 200, WATER_Z], [140, 200, WATER_Z]], '#b5825c');
-  // udang di kolam (gambar model kolam milik pengguna)
-  [[420, 380], [240, 520], [530, 290]].forEach(([x, y], i) => { const p = P(x, y, WATER_Z); s += `<image href="${UDANG}" x="${(p[0] - 30).toFixed(1)}" y="${(p[1] - 14).toFixed(1)}" width="60" height="${(60 * 879 / 1345).toFixed(1)}" opacity=".85" transform="rotate(${i * 40 - 20} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"/>`; });
   s += tree(70, 90, 1.1) + tree(260, 70, 0.9);
   AER.forEach(([x, y]) => { s += aerator(x, y); });
   s += hut();

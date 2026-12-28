@@ -2,8 +2,8 @@
 
 Video Model 2 "Hitung Bareng", 9:16, ±100 detik, 13 frame. Naskah: `naskah/panel-surya-kenapa-perlu.md` (versi dengan hook baru).
 
-- **Satu dunia isometrik:** satu kolam udang dengan 2 Brush Aerator, gubuk tanpa meteran PLN, panel surya dengan monitor EBII di pematang kanan, probe EBII di kolam, dan tiang PLN di pulau kecil di kejauhan (tambak belum tersambung).
-- **Karakter resmi proyek:** panel surya + monitor EBII (`karakter/panel-surya.js`), probe EBII (`karakter/ebii-system.js`), Brush Aerator dan udang model kolam (`assets/brush-aerator-kolam.png` lewat `karakter/brush-aerator.js`, `assets/udang-kolam.png`), logo resmi (`assets/crustea-logo.png`). Semua dipakai apa adanya.
+- **Satu dunia isometrik:** satu kolam dengan 2 Brush Aerator, gubuk tanpa meteran PLN, panel surya dengan monitor EBII di pematang kanan, probe EBII di kolam, dan tiang PLN di pulau kecil di kejauhan (tambak belum tersambung).
+- **Karakter resmi proyek:** panel surya + monitor EBII (`karakter/panel-surya.js`), probe EBII (`karakter/ebii-system.js`), Brush Aerator model kolam (`assets/brush-aerator-kolam.png` lewat `karakter/brush-aerator.js`), logo resmi (`assets/crustea-logo.png`). Semua dipakai apa adanya.
 - **Suasana berganti tanpa potongan:** siang → malam (Alasan 3) → siang dengan matahari (Alasan 4) → mendung (Mendung) → siang.
 - **Label tetap:** `TAMBAK · PANEL SURYA` kiri atas, logo kanan atas.
 
